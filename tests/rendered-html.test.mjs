@@ -31,7 +31,7 @@ test("server-renders Michael Kelley link tree", async () => {
   const html = await response.text();
   assert.match(html, /<title>Michael G\. Kelley \| Links<\/title>/i);
   assert.match(html, /<h1[^>]*>Michael G\. Kelley<\/h1>/i);
-  assert.match(html, /Calm, grounded wisdom/);
+  assert.doesNotMatch(html, /Calm, grounded wisdom/);
   assert.match(html, /https:\/\/www\.linkedin\.com\/in\/michaelgkelley/);
   assert.match(
     html,
@@ -41,7 +41,9 @@ test("server-renders Michael Kelley link tree", async () => {
     html,
     /mailto:mike@aicfo\.co\?subject=Connecting%20with%20Michael%20G\.%20Kelley/,
   );
-  assert.match(html, /Calendly link coming soon/);
+  assert.match(html, /aiCFO email/);
+  assert.match(html, /https:\/\/calendly\.com\/aicfo\/30min/);
+  assert.match(html, /Calendly, 30 minutes/);
   assert.doesNotMatch(html, /facebook\.com|twitter\.com|x\.com/i);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });

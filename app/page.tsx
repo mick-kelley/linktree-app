@@ -22,9 +22,16 @@ const links = [
   },
   {
     label: "mike@aicfo.co",
-    detail: "AI CFO email",
+    detail: "aiCFO email",
     href: "mailto:mike@aicfo.co?subject=Connecting%20with%20Michael%20G.%20Kelley",
     mark: "@",
+  },
+  {
+    label: "Schedule a conversation",
+    detail: "Calendly, 30 minutes",
+    href: "https://calendly.com/aicfo/30min",
+    mark: "cal",
+    external: true,
   },
 ];
 
@@ -36,7 +43,6 @@ export default function Home() {
           MK
         </div>
 
-        <p className="eyebrow">Calm, grounded wisdom</p>
         <h1 id="page-title">Michael G. Kelley</h1>
         <p className="intro">
           Practical perspective for thoughtful work, clearer decisions, and
@@ -61,21 +67,6 @@ export default function Home() {
               </span>
             </a>
           ))}
-
-          <div
-            className="link-card link-card-disabled"
-            role="link"
-            aria-disabled="true"
-            aria-label="Calendly scheduling link coming soon"
-          >
-            <span className="link-mark" aria-hidden="true">
-              cal
-            </span>
-            <span className="link-copy">
-              <span className="link-label">Schedule a conversation</span>
-              <span className="link-detail">Calendly link coming soon</span>
-            </span>
-          </div>
         </nav>
 
         <p className="footer-note">Direct ways to connect, without the noise.</p>
