@@ -31,6 +31,8 @@ test("server-renders Michael Kelley link tree", async () => {
   const html = await response.text();
   assert.match(html, /<title>Michael G\. Kelley \| Links<\/title>/i);
   assert.match(html, /<h1[^>]*>Michael G\. Kelley<\/h1>/i);
+  assert.match(html, /src="\/mgk-linkedin\.jpg"/);
+  assert.match(html, /alt="Michael G\. Kelley"/);
   assert.doesNotMatch(html, /Calm, grounded wisdom/);
   assert.match(html, /https:\/\/www\.linkedin\.com\/in\/michaelgkelley/);
   assert.match(
@@ -41,9 +43,12 @@ test("server-renders Michael Kelley link tree", async () => {
     html,
     /mailto:mike@aicfo\.co\?subject=Connecting%20with%20Michael%20G\.%20Kelley/,
   );
-  assert.match(html, /aiCFO email/);
   assert.match(html, /https:\/\/calendly\.com\/aicfo\/30min/);
-  assert.match(html, /Calendly, 30 minutes/);
+  assert.doesNotMatch(
+    html,
+    /Professional profile|Personal email|aiCFO email|Calendly, 30 minutes/,
+  );
+  assert.doesNotMatch(html, /link-detail/);
   assert.doesNotMatch(html, /facebook\.com|twitter\.com|x\.com/i);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
 });
@@ -57,6 +62,7 @@ test("keeps starter preview code removed", async () => {
 
   assert.match(page, /export const metadata:\s*Metadata/);
   assert.match(page, /Michael G\. Kelley/);
+  assert.match(page, /mgk-linkedin\.jpg/);
   assert.doesNotMatch(page, /SkeletonPreview|codex-preview|_sites-preview/);
   assert.match(layout, /title:\s*"Michael G\. Kelley \| Links"/);
   assert.doesNotMatch(layout, /codex-preview|_sites-preview|Starter Project/);

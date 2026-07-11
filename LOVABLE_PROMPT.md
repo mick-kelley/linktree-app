@@ -9,10 +9,11 @@ Tone and feel:
 Page content:
 - Name: Michael G. Kelley
 - Short intro: "Thoughtful work, useful ideas, and meaningful conversations."
+- Use the supplied LinkedIn profile photo as the page profile image.
 - Primary links:
   - LinkedIn: https://www.linkedin.com/in/michaelgkelley
   - Email Michael: mailto:michael.g.kelley@outlook.com
-  - aiCFO email: mailto:mike@aicfo.co
+  - mike@aicfo.co: mailto:mike@aicfo.co
   - Schedule a meeting: https://calendly.com/aicfo/30min
 
 Design requirements:
@@ -21,6 +22,7 @@ Design requirements:
 - Ensure excellent keyboard navigation, visible focus states, and sufficient color contrast.
 - Make the layout responsive from mobile through desktop.
 - Use large, easy-to-tap link buttons on mobile.
+- Keep link buttons to one primary line only; do not add redundant subtitles like "Professional profile" or "Personal email."
 - Avoid Facebook and X links entirely.
 - Keep copy concise and avoid hype.
 - Do not show the phrase "Calm, grounded wisdom" as page copy.

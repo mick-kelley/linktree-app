@@ -76,22 +76,30 @@ a {
   align-items: stretch;
 }
 
-.identity-mark {
-  width: 88px;
-  height: 88px;
-  display: grid;
-  place-items: center;
+.profile-link {
+  width: 112px;
+  height: 112px;
+  display: block;
   margin: 0 auto 26px;
-  border: 1px solid var(--line);
+  border: 2px solid rgba(248, 251, 252, 0.92);
   border-radius: 50%;
-  background:
-    linear-gradient(145deg, rgba(248, 251, 252, 0.96), rgba(219, 236, 236, 0.84)),
-    var(--paper);
-  color: var(--blue-dark);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.35rem;
-  letter-spacing: 0.08em;
-  box-shadow: 0 20px 55px rgba(16, 47, 60, 0.12);
+  box-shadow:
+    0 20px 55px rgba(16, 47, 60, 0.16),
+    0 0 0 1px rgba(47, 103, 132, 0.16);
+  overflow: hidden;
+}
+
+.profile-link:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 5px;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 50% 30%;
 }
 
 .footer-note {
@@ -130,7 +138,7 @@ h1 {
 }
 
 .link-card {
-  min-height: 70px;
+  min-height: 62px;
   display: grid;
   grid-template-columns: 48px 1fr;
   align-items: center;
@@ -175,8 +183,7 @@ h1 {
 
 .link-copy {
   min-width: 0;
-  display: grid;
-  gap: 4px;
+  display: block;
 }
 
 .link-label {
@@ -185,12 +192,6 @@ h1 {
   font-size: 1rem;
   font-weight: 750;
   line-height: 1.25;
-}
-
-.link-detail {
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.35;
 }
 
 .footer-note {
@@ -209,11 +210,10 @@ h1 {
     inset: 10px;
   }
 
-  .identity-mark {
-    width: 76px;
-    height: 76px;
+  .profile-link {
+    width: 92px;
+    height: 92px;
     margin-bottom: 22px;
-    font-size: 1.1rem;
   }
 
   h1 {
@@ -225,7 +225,7 @@ h1 {
   }
 
   .link-card {
-    min-height: 68px;
+    min-height: 60px;
     grid-template-columns: 44px 1fr;
     padding: 12px 14px;
   }

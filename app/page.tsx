@@ -9,26 +9,22 @@ export const metadata: Metadata = {
 const links = [
   {
     label: "LinkedIn",
-    detail: "Professional profile",
     href: "https://www.linkedin.com/in/michaelgkelley",
     mark: "in",
     external: true,
   },
   {
     label: "michael.g.kelley@outlook.com",
-    detail: "Personal email",
     href: "mailto:michael.g.kelley@outlook.com?subject=Connecting%20with%20Michael%20G.%20Kelley",
     mark: "@",
   },
   {
     label: "mike@aicfo.co",
-    detail: "aiCFO email",
     href: "mailto:mike@aicfo.co?subject=Connecting%20with%20Michael%20G.%20Kelley",
     mark: "@",
   },
   {
     label: "Schedule a conversation",
-    detail: "Calendly, 30 minutes",
     href: "https://calendly.com/aicfo/30min",
     mark: "cal",
     external: true,
@@ -39,9 +35,19 @@ export default function Home() {
   return (
     <main className="page-shell">
       <section className="link-tree" aria-labelledby="page-title">
-        <div className="identity-mark" aria-hidden="true">
-          MK
-        </div>
+        <a
+          className="profile-link"
+          href="https://www.linkedin.com/in/michaelgkelley"
+          rel="noopener noreferrer"
+          target="_blank"
+          aria-label="Open Michael G. Kelley on LinkedIn"
+        >
+          <img
+            className="profile-photo"
+            src="/mgk-linkedin.jpg"
+            alt="Michael G. Kelley"
+          />
+        </a>
 
         <h1 id="page-title">Michael G. Kelley</h1>
         <p className="intro">
@@ -63,7 +69,6 @@ export default function Home() {
               </span>
               <span className="link-copy">
                 <span className="link-label">{link.label}</span>
-                <span className="link-detail">{link.detail}</span>
               </span>
             </a>
           ))}
