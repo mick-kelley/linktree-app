@@ -9,25 +9,29 @@ export const metadata: Metadata = {
 const links = [
   {
     label: "LinkedIn",
+    detail: "linkedin.com/in/michaelgkelley",
     href: "https://www.linkedin.com/in/michaelgkelley",
     mark: "in",
     external: true,
   },
   {
-    label: "michael.g.kelley@outlook.com",
-    href: "mailto:michael.g.kelley@outlook.com?subject=Connecting%20with%20Michael%20G.%20Kelley",
-    mark: "@",
+    label: "Schedule a conversation",
+    detail: "30 min - Calendly",
+    href: "https://calendly.com/aicfo/30min",
+    mark: "cal",
+    external: true,
   },
   {
     label: "mike@aicfo.co",
+    detail: "Work",
     href: "mailto:mike@aicfo.co?subject=Connecting%20with%20Michael%20G.%20Kelley",
     mark: "@",
   },
   {
-    label: "Schedule a conversation",
-    href: "https://calendly.com/aicfo/30min",
-    mark: "cal",
-    external: true,
+    label: "michael.g.kelley@outlook.com",
+    detail: "Personal",
+    href: "mailto:michael.g.kelley@outlook.com?subject=Connecting%20with%20Michael%20G.%20Kelley",
+    mark: "@",
   },
 ];
 
@@ -43,17 +47,14 @@ export default function Home() {
           aria-label="Open Michael G. Kelley on LinkedIn"
         >
           <img
-            className="profile-photo"
-            src="/mgk-linkedin.jpg"
-            alt="Michael G. Kelley"
+            className="profile-mark"
+            src="/mgk-monogram.png"
+            alt="Michael G. Kelley monogram"
           />
         </a>
 
         <h1 id="page-title">Michael G. Kelley</h1>
-        <p className="intro">
-          Practical perspective for thoughtful work, clearer decisions, and
-          conversations that stay steady.
-        </p>
+        <p className="intro">A few direct ways to get in touch.</p>
 
         <nav className="links" aria-label="Primary links">
           {links.map((link) => (
@@ -69,12 +70,14 @@ export default function Home() {
               </span>
               <span className="link-copy">
                 <span className="link-label">{link.label}</span>
+                <span className="link-meta">{link.detail}</span>
               </span>
+              <span className="link-arrow" aria-hidden="true" />
             </a>
           ))}
         </nav>
 
-        <p className="footer-note">Direct ways to connect, without the noise.</p>
+        <p className="footer-note">{"\u00a9 2026 Michael G. Kelley"}</p>
       </section>
     </main>
   );
