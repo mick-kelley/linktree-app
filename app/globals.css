@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #eef7f6;
-  --foreground: #102f3c;
-  --muted: #57717a;
-  --line: #bdd6d8;
-  --paper: #f8fbfc;
-  --green: #5f8f77;
-  --green-dark: #1f6b57;
-  --blue: #2f6784;
-  --blue-dark: #173f5a;
-  --focus: #0a7f6a;
+  --background: #f6f8f8;
+  --foreground: #111c22;
+  --muted: #5a6870;
+  --line: #d8e0e1;
+  --line-strong: #bdcbce;
+  --paper: #ffffff;
+  --paper-soft: #eef5f5;
+  --accent: #0f5f73;
+  --accent-dark: #083946;
+  --shadow: rgba(17, 28, 34, 0.08);
+  --focus: #0b6f82;
 }
 
 @theme inline {
@@ -24,6 +25,10 @@
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+}
+
 body {
   min-height: 100vh;
   margin: 0;
@@ -32,6 +37,8 @@ body {
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -43,92 +50,58 @@ a {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  padding: 48px 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-.page-shell::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(120deg, rgba(47, 103, 132, 0.15), transparent 34%),
-    radial-gradient(circle at 78% 18%, rgba(31, 107, 87, 0.16), transparent 27%),
-    radial-gradient(circle at 18% 82%, rgba(23, 63, 90, 0.13), transparent 24%);
-  pointer-events: none;
-}
-
-.page-shell::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px solid rgba(47, 103, 132, 0.18);
-  pointer-events: none;
+  padding: 54px 20px 42px;
 }
 
 .link-tree {
-  width: min(100%, 500px);
-  position: relative;
-  z-index: 1;
+  width: min(100%, 420px);
   display: flex;
   flex-direction: column;
   align-items: stretch;
 }
 
 .profile-link {
-  width: 112px;
-  height: 112px;
+  width: 160px;
+  aspect-ratio: 20 / 11;
   display: block;
-  margin: 0 auto 26px;
-  border: 2px solid rgba(248, 251, 252, 0.92);
-  border-radius: 50%;
+  margin: 0 auto 30px;
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: 12px;
   box-shadow:
-    0 20px 55px rgba(16, 47, 60, 0.16),
-    0 0 0 1px rgba(47, 103, 132, 0.16);
+    0 18px 40px rgba(15, 95, 115, 0.18),
+    0 0 0 1px rgba(15, 95, 115, 0.12);
   overflow: hidden;
 }
 
-.profile-link:focus-visible {
+.profile-link:focus-visible,
+.link-card:focus-visible {
   outline: 3px solid var(--focus);
-  outline-offset: 5px;
+  outline-offset: 4px;
 }
 
-.profile-photo {
+.profile-mark {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: 50% 30%;
-}
-
-.footer-note {
-  color: var(--green-dark);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1.45;
-  margin: 0;
-  text-align: center;
-  text-transform: uppercase;
+  object-position: center;
 }
 
 h1 {
-  margin: 10px 0 14px;
+  margin: 0;
   color: var(--foreground);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 3rem;
-  font-weight: 500;
-  line-height: 1.05;
+  font-size: 1.58rem;
+  font-weight: 760;
+  letter-spacing: 0;
+  line-height: 1.18;
   text-align: center;
 }
 
 .intro {
-  max-width: 31rem;
-  margin: 0 auto 30px;
+  margin: 12px auto 42px;
   color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: 0.98rem;
+  line-height: 1.55;
   text-align: center;
 }
 
@@ -138,44 +111,41 @@ h1 {
 }
 
 .link-card {
-  min-height: 62px;
+  min-height: 74px;
   display: grid;
-  grid-template-columns: 48px 1fr;
+  grid-template-columns: 48px minmax(0, 1fr) 18px;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   padding: 12px 16px;
-  border: 1px solid rgba(47, 103, 132, 0.24);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(248, 251, 252, 0.84);
-  box-shadow: 0 12px 35px rgba(16, 47, 60, 0.08);
+  background: var(--paper);
+  box-shadow: 0 10px 28px var(--shadow);
   transition:
-    background-color 160ms ease,
     border-color 160ms ease,
     box-shadow 160ms ease,
     transform 160ms ease;
 }
 
 .link-card:hover {
-  border-color: rgba(31, 107, 87, 0.52);
-  background: var(--paper);
-  box-shadow: 0 18px 45px rgba(16, 47, 60, 0.12);
+  border-color: var(--line-strong);
+  box-shadow: 0 16px 36px rgba(17, 28, 34, 0.12);
   transform: translateY(-1px);
 }
 
-.link-card:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 4px;
+.link-card:active {
+  transform: translateY(0);
 }
 
 .link-mark {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  background: rgba(95, 143, 119, 0.18);
-  color: var(--blue-dark);
-  font-size: 0.9rem;
+  border-radius: 8px;
+  background: var(--paper-soft);
+  color: var(--accent-dark);
+  font-size: 0.78rem;
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
@@ -183,55 +153,98 @@ h1 {
 
 .link-copy {
   min-width: 0;
-  display: block;
+  display: grid;
+  gap: 4px;
+}
+
+.link-label,
+.link-meta {
+  overflow-wrap: anywhere;
 }
 
 .link-label {
-  overflow-wrap: anywhere;
   color: var(--foreground);
-  font-size: 1rem;
-  font-weight: 750;
+  font-size: 0.98rem;
+  font-weight: 740;
+  line-height: 1.2;
+}
+
+.link-meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 500;
   line-height: 1.25;
 }
 
+.link-arrow {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.link-arrow::before {
+  content: "\2197";
+}
+
+.link-card:hover .link-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
 .footer-note {
-  margin-top: 26px;
-  color: var(--blue);
-  letter-spacing: 0.1em;
+  margin: 42px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
 }
 
 @media (max-width: 520px) {
   .page-shell {
     align-items: start;
-    padding: 36px 18px;
+    padding: 48px 24px 36px;
   }
 
-  .page-shell::after {
-    inset: 10px;
+  .link-tree {
+    width: 100%;
   }
 
   .profile-link {
-    width: 92px;
-    height: 92px;
-    margin-bottom: 22px;
+    width: 150px;
+    margin-bottom: 28px;
   }
 
   h1 {
-    font-size: 2.35rem;
+    font-size: 1.32rem;
   }
 
   .intro {
-    margin-bottom: 24px;
+    margin-bottom: 40px;
   }
 
   .link-card {
-    min-height: 60px;
-    grid-template-columns: 44px 1fr;
+    min-height: 72px;
+    grid-template-columns: 44px minmax(0, 1fr) 14px;
+    gap: 12px;
     padding: 12px 14px;
   }
 
   .link-mark {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .link-label {
+    font-size: 0.92rem;
+  }
+
+  .link-meta {
+    font-size: 0.84rem;
   }
 }
